@@ -70,7 +70,9 @@
 </p>
 
 <h3>さ</h3>
-
+<p>
+  <a href="https://boyoyon.github.io/Somewhat_Similar/data/illusion_inductive_bias.html">錯覚、錯視と帰納バイアス</a>  
+</p>
 <p>
 　<a href="https://boyoyon.github.io/Somewhat_Similar/data/resnet_ode.html">残差ネットワークと微分方程式</a>
 </p>
