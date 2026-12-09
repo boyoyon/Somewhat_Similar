@@ -92,7 +92,7 @@
 </p>
 
 <p>
-　DNN と 繰りこみ群
+　<a href="https://boyoyon.github.io/Somewhat_Similar/data/dnn_rg.html">DNN と 繰りこみ群</a>
 </p>
 
 <h3>な</h3>
