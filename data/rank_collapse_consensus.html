@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ランク崩壊とコンセンサス</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>ランク崩壊とコンセンサス</center></h1>
+
+「<a href="https://arxiv.org/html/2612.13356v1">トランスフォーマーにおける自己注意ダイナミクス：
+動的システム論的観点からの概観</a>」 で知った･･･<br>
+
+<br>
+
+<p>
+ランク崩壊（Rank Collapse）は、数理的には「コンセンサス（合意形成）への収束」と同じ現象を別の文脈から呼んだものです。
+</p>
+
+<p>
+制御工学やマルチエージェントシステムで「目指すべきゴール（全エージェントの状態一致）」として扱われるコンセンサスが、深層学習（Transformerやグラフニューラルネットワーク）の文脈では「表現の多様性が失われる悪影響（ランク崩壊・過剰平滑化）」として現れます。
+</p>
+
+<h3>1. 数理的な共通メカニズム</h3>
+
+<p>
+どちらも「行確率行列（すべての行の和が1になる非負行列）の繰り返し掛け算」によって引き起こされます。
+</p>
+
+<p>
+<strong>重み付き平均の反復</strong><br>
+各要素（トークンやエージェント）が、周囲の要素の値を重み付き平均して自身の状態を更新し続けます（Attention機構のSoftmax行列や、グラフの隣接行列・ラプラシアンによる集約）
+</p>
+
+<p>
+<strong>ランク1への収束</strong>Mbr>
+この操作を何度も繰り返すと、行列の最大固有値（\(\lambda = 1\)）に対応する固有ベクトル（すべての要素が同じ値を持つ定数ベクトル \(\mathbf{1}\)）の成分だけが生き残ります。結果として、どの行も同じベクトルになり、行列のランク（階数）が1に潰れます。
+</p>
+
+<h3>2. 分野による捉え方の違い</h3>
+
+<p>
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{観点} & \text{制御工学・分散システム（コンセンサス）} & \text{深層学習・Transformer / GNN（ランク崩壊）} \\
+\hline
+
+\text{現象の呼び方} & \text{コンセンサス（合意形成）} & \text{ランク崩壊（Rank Collapse） / 過剰平滑化} \\
+\hline
+
+\text{状態の意味} & \text{エージェントの位置、速度、意見} & \text{トークンやノードの特徴量ベクトルの} \\
+\text{} & \text{などの一致} & \text{同一化} \\
+\hline
+
+\text{システムへの評価} & \text{望ましい状態（協調制御や} & \text{避けるべき問題（入力の違いを} \\
+\text{} & \text{群ロボットの目標）} & \text{区別できなくなる）} \\
+\hline
+
+\text{対策・アプローチ} & \text{収束速度をいかに速めるか} & \text{収束（崩壊）をいかに防ぐか} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>3. 深層学習における「コンセンサス（ランク崩壊）」の回避策</h3>
+
+<p>
+TransformerやGNNが深く層を重ねても「全トークンが同じ意味（コンセンサス）になる」のを防ぐため、アーキテクチャには意図的にコンセンサスを壊す仕組みが組み込まれています。
+</p>
+
+<p>
+<strong>残差接続（Skip Connection）</strong><br>
+元の入力情報を足し合わせることで、重み付き平均による均一化を打ち消します。
+</p>
+
+<p>
+<strong>MLP（FFN）と非線形活性化関数</strong><r>
+平均化された表現を非線形に変換し、再び特徴空間にばらけさせます。
+</p>
+
+<p>
+<strong>Layer Normalization</strong><br>
+各トークンの表現のスケールと平均を調整し、特定の方向への潰れを防ぎます。
+</p>
+    </body>
+</html>
