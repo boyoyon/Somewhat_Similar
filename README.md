@@ -96,6 +96,9 @@
 </p>
 
 <h3>な</h3>
+<p>
+　<a href="https://boyoyon.github.io/Somewhat_Similar/data/naze_x_3_regularization.html">なぜなぜ分析と汎化</a>
+</p>
 
 <p>
 　<a href="https://boyoyon.github.io/Somewhat_Similar/data/things_that_are_similar_to_each_other_are_similar.html">似ているものと似ているものは似ている？</a>
@@ -122,6 +125,9 @@
 <h3>ま</h3>
 <h3>や</h3>
 <h3>ら</h3>
+ <p>
+　<a href="https://boyoyon.github.io/Somewhat_Similar/data/rank_collapse_consensus.html">ランク崩壊とコンセンサス</a>
+ </p>
  <p>
 　<a href="https://boyoyon.github.io/Somewhat_Similar/data/perturbing the neurons in the ring attractor manifold.html">「リング・アトラクター多様体への摂動」と「左耳に冷水」</a>
  </p>
