@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>DNN と繰り込み群</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>DNN と繰り込み群</center></h1>
+
+(AIモード)
+
+<p>
+ディープニューラルネットワーク（DNN）と物理学の「繰り込み群（Renormalization Group, RG）」の類似性は、現代の機械学習の理論的背景や物理学における情報の抽象化を理解する上で、非常にエキサイティングなテーマです。
+</p>
+
+<p>
+この2つの概念は、アプローチこそ異なるものの、「大量の微視的なデータから、本質的な巨視的（マクロ）な特徴を段階的に抽出する」という数理的なメカニズムにおいて強い類似性を持っています。
+</p>
+
+<h3>1. 段階的な情報の粗視化（Coarse-graining）</h3>
+
+<p>
+<strong>繰り込み群（RG）</strong><br>
+物理学（特に統計力学や素粒子物理学）において、系の微視的な自由度（例えば、個々の原子のスピン）を段階的に束ねて平均化（粗視化）し、システム全体の巨視的な性質（磁性や相転移など）を導き出します。この過程で、システムに影響を与えない細かいノイズ（不要な情報）は捨てられます。
+</p>
+
+<p>
+<strong>DNN</strong><br>
+画像認識などのDNNでは、入力層に近い層が「エッジ」や「点」といった局所的・微視的な特徴を捉え、層を深く進むにつれて「目や鼻」、最終的には「顔全体」というように、段階的に情報を抽象化（粗視化）していきます。プーリング層などの操作は、まさに物理における粗視化そのものです。
+</p>
+
+<h3>2. スケール不変性と普遍性（Universality）</h3>
+
+<p>
+<strong>繰り込み群（RG）</strong><br>
+粗視化の操作を繰り返すと、最終的にシステムの細かい初期条件に依存しない、本質的な「固定点（Fixed Point）」に到達します。これを物理では「普遍性」と呼び、異なる物質でも同じルール（臨界指数など）に従うことが説明されます。
+</p>
+
+<p>
+<strong>DNN</strong><br>
+適切に学習されたDNNは、入力画像の細かいノイズや背景の違い（微視的な変化）を無視し、対象が何であるかという「本質的な概念（巨視的な特徴）」を正しく分類できるようになります。これは、ネットワークがデータの本質的な構造（固定点）を学習していると解釈できます。
+</p>
+
+<h3>3. 数理構造の類似性（変分ベイズと実空間繰り込み）</h3>
+
+<p>
+2014年、物理学者のPankaj MehtaとDavid J. Schwabの研究などをきっかけに、「制限ボルツマンマシン（RBM）」や深層生成モデルのアーキテクチャが、カダノフのブロックスピン変換（実空間繰り込み群）と数学的にマッピングできる（等価である）ことが示されました。
+<br><br>
+『<a href="https://arxiv.org/abs/1410.3831">An exact mapping between the Variational Renormalization Group and Deep Learning</a>』 (2014)
+</p>
+
+<p>
+
+</p>
+
+    </body>
+</html>
