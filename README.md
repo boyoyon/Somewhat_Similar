@@ -119,7 +119,7 @@
 </p>
 
 <p>
-
+　<a href="https://boyoyon.github.io/Somewhat_Similar/data/fresnel_lens_bresenham_algorithm.html">フレネル・レンズと Bresenham アルゴリズム</a><br>
 </p>
 
 <h3>ま</h3>
