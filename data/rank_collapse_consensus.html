@@ -80,7 +80,7 @@
 </p>
 
 <p>
-<strong>ランク1への収束</strong>Mbr>
+<strong>ランク1への収束</strong><br>
 この操作を何度も繰り返すと、行列の最大固有値（\(\lambda = 1\)）に対応する固有ベクトル（すべての要素が同じ値を持つ定数ベクトル \(\mathbf{1}\)）の成分だけが生き残ります。結果として、どの行も同じベクトルになり、行列のランク（階数）が1に潰れます。
 </p>
 
@@ -132,5 +132,18 @@ TransformerやGNNが深く層を重ねても「全トークンが同じ意味（
 <strong>Layer Normalization</strong><br>
 各トークンの表現のスケールと平均を調整し、特定の方向への潰れを防ぎます。
 </p>
+
+<br>
+(蛇足)<br>
+・識別器と生成器、教師あり学習と教師なし学習器のLoss Landscapeと似たものを感じる･･･<br>
+<br>
+　識別器、教師あり学習の Loss Landscape ･･･ 広くて平らな谷が良い (玉子ケースの仕切りは要らない) <br>
+
+<center><img src="images/LossLandscape.svg"></center>
+
+　生成器、教師なし学習の Loss Landscape ･･･ 細かい谷に分かれていた方が良い (玉子ケースの仕切りは大事)
+
+<center><img src="images/SSLlandscape.svg"></center>
+
     </body>
 </html>
